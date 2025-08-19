@@ -1,0 +1,10 @@
+{
+    "token": "你的tushare token",
+    "database": {
+        "name": "tushare",
+        "host": "localhost",
+        "port": 3306,
+        "user": "root",
+        "password": "你的数据库密码"
+    }
+} 

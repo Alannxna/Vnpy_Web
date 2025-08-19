@@ -1,0 +1,86 @@
+version: '3.8'
+
+services:
+  # Redis服务
+  redis:
+    image: redis:7-alpine
+    container_name: vnpy-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+
+  # PostgreSQL数据库（可选，用于生产环境）
+  postgres:
+    image: postgres:15-alpine
+    container_name: vnpy-postgres
+    environment:
+      POSTGRES_DB: vnpy_web
+      POSTGRES_USER: vnpy
+      POSTGRES_PASSWORD: vnpy_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # VnPy后端服务
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vnpy-backend
+    ports:
+      - "8001:8001"
+      - "8002:8002"
+      - "8004:8004"
+      - "8005:8005"
+      - "8006:8006"
+    environment:
+      - DATABASE_URL=postgresql://vnpy:vnpy_password@postgres:5432/vnpy_web
+      - REDIS_URL=redis://redis:6379/0
+      - DEBUG=false
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/logs:/app/logs
+    depends_on:
+      - redis
+      - postgres
+    restart: unless-stopped
+
+  # VnPy前端服务
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: vnpy-frontend
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8006
+      - VITE_USER_API_URL=http://localhost:8001
+      - VITE_WS_URL=ws://localhost:8006
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # Nginx反向代理（可选）
+  nginx:
+    image: nginx:alpine
+    container_name: vnpy-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./ssl:/etc/nginx/ssl
+    depends_on:
+      - frontend
+      - backend
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+  postgres_data:

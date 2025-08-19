@@ -1,0 +1,363 @@
+/**
+ * VnPy Web Frontend - 全局样式
+ * 定义全局CSS变量、通用样式、主题配色等
+ */
+
+// === CSS变量定义 ===
+:root {
+  // 主题色彩
+  --primary-color: #409eff;
+  --success-color: #67c23a;
+  --warning-color: #e6a23c;
+  --danger-color: #f56c6c;
+  --info-color: #909399;
+  
+  // 背景色
+  --bg-color: #f5f7fa;
+  --bg-color-light: #fafcff;
+  --bg-color-dark: #f0f2f5;
+  
+  // 文字色
+  --text-color-primary: #303133;
+  --text-color-regular: #606266;
+  --text-color-secondary: #909399;
+  --text-color-placeholder: #c0c4cc;
+  
+  // 边框色
+  --border-color: #dcdfe6;
+  --border-color-light: #e4e7ed;
+  --border-color-lighter: #ebeef5;
+  --border-color-extra-light: #f2f6fc;
+  
+  // 阴影
+  --box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 0 6px rgba(0, 0, 0, 0.04);
+  --box-shadow-light: 0 2px 4px rgba(0, 0, 0, 0.06);
+  --box-shadow-dark: 0 4px 8px rgba(0, 0, 0, 0.15);
+  
+  // 圆角
+  --border-radius: 4px;
+  --border-radius-large: 8px;
+  --border-radius-small: 2px;
+  
+  // 间距
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  // 量化交易专用色彩
+  --profit-color: #67c23a;  // 盈利绿色
+  --loss-color: #f56c6c;    // 亏损红色
+  --long-color: #f56c6c;    // 多头红色
+  --short-color: #67c23a;   // 空头绿色
+  --neutral-color: #909399; // 中性灰色
+  
+  // 状态色
+  --status-online: #67c23a;
+  --status-offline: #f56c6c;
+  --status-warning: #e6a23c;
+}
+
+// === 全局重置样式 ===
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif, 'Microsoft YaHei', '微软雅黑', 'SimSun', '宋体';
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-color-primary);
+  background-color: var(--bg-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+// 链接样式
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  
+  &:hover {
+    color: #66b1ff; // lighten(#409eff, 10%)
+  }
+}
+
+// === 通用工具类 ===
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-primary { color: var(--primary-color) !important; }
+.text-success { color: var(--success-color) !important; }
+.text-warning { color: var(--warning-color) !important; }
+.text-danger { color: var(--danger-color) !important; }
+.text-info { color: var(--info-color) !important; }
+
+// 量化交易专用文字色彩
+.text-profit { 
+  color: var(--profit-color) !important;
+  font-weight: 600;
+}
+
+.text-loss { 
+  color: var(--loss-color) !important;
+  font-weight: 600;
+}
+
+.text-long { 
+  color: var(--long-color) !important;
+  font-weight: 600;
+}
+
+.text-short { 
+  color: var(--short-color) !important;
+  font-weight: 600;
+}
+
+.text-neutral { 
+  color: var(--neutral-color) !important;
+}
+
+// 背景色工具类
+.bg-primary { background-color: var(--primary-color) !important; }
+.bg-success { background-color: var(--success-color) !important; }
+.bg-warning { background-color: var(--warning-color) !important; }
+.bg-danger { background-color: var(--danger-color) !important; }
+
+// 间距工具类
+.m-0 { margin: 0 !important; }
+.mt-0 { margin-top: 0 !important; }
+.mb-0 { margin-bottom: 0 !important; }
+.ml-0 { margin-left: 0 !important; }
+.mr-0 { margin-right: 0 !important; }
+
+.p-0 { padding: 0 !important; }
+.pt-0 { padding-top: 0 !important; }
+.pb-0 { padding-bottom: 0 !important; }
+.pl-0 { padding-left: 0 !important; }
+.pr-0 { padding-right: 0 !important; }
+
+// 生成间距类 (4px - 32px)
+@for $i from 1 through 8 {
+  $size: $i * 4px;
+  
+  .m-#{$i} { margin: $size !important; }
+  .mt-#{$i} { margin-top: $size !important; }
+  .mb-#{$i} { margin-bottom: $size !important; }
+  .ml-#{$i} { margin-left: $size !important; }
+  .mr-#{$i} { margin-right: $size !important; }
+  
+  .p-#{$i} { padding: $size !important; }
+  .pt-#{$i} { padding-top: $size !important; }
+  .pb-#{$i} { padding-bottom: $size !important; }
+  .pl-#{$i} { padding-left: $size !important; }
+  .pr-#{$i} { padding-right: $size !important; }
+}
+
+// Flex布局工具类
+.d-flex { display: flex !important; }
+.flex-column { flex-direction: column !important; }
+.flex-row { flex-direction: row !important; }
+.justify-center { justify-content: center !important; }
+.justify-between { justify-content: space-between !important; }
+.justify-around { justify-content: space-around !important; }
+.align-center { align-items: center !important; }
+.align-start { align-items: flex-start !important; }
+.align-end { align-items: flex-end !important; }
+
+.flex-1 { flex: 1 !important; }
+.flex-grow-1 { flex-grow: 1 !important; }
+.flex-shrink-0 { flex-shrink: 0 !important; }
+
+// === 量化交易专用组件样式 ===
+
+// 数据卡片
+.data-card {
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow-light);
+  padding: var(--spacing-md);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: var(--box-shadow);
+    transform: translateY(-2px);
+  }
+  
+  .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color-primary);
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .card-value {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    
+    &.profit { color: var(--profit-color); }
+    &.loss { color: var(--loss-color); }
+  }
+  
+  .card-change {
+    font-size: 12px;
+    margin-top: var(--spacing-xs);
+    
+    &.positive { color: var(--profit-color); }
+    &.negative { color: var(--loss-color); }
+  }
+}
+
+// 状态指示器
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    
+    &.online { background-color: var(--status-online); }
+    &.offline { background-color: var(--status-offline); }
+    &.warning { background-color: var(--status-warning); }
+  }
+}
+
+// 数字显示组件
+.number-display {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  
+  &.profit { color: var(--profit-color); }
+  &.loss { color: var(--loss-color); }
+  &.neutral { color: var(--text-color-regular); }
+}
+
+// 策略状态标签
+.strategy-status {
+  &.running {
+    color: var(--status-online);
+    background-color: rgba(103, 194, 58, 0.1);
+  }
+  
+  &.stopped {
+    color: var(--status-offline);
+    background-color: rgba(245, 108, 108, 0.1);
+  }
+  
+  &.initializing {
+    color: var(--status-warning);
+    background-color: rgba(230, 162, 60, 0.1);
+  }
+}
+
+// === 滚动条样式 ===
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+  border-radius: var(--border-radius-small);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: var(--border-radius-small);
+  
+  &:hover {
+    background: var(--text-color-secondary);
+  }
+}
+
+// === 响应式断点 ===
+@media (max-width: 768px) {
+  body {
+    font-size: 13px;
+  }
+  
+  .data-card {
+    padding: var(--spacing-sm);
+    
+    .card-value {
+      font-size: 20px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .data-card {
+    .card-value {
+      font-size: 18px;
+    }
+  }
+}
+
+// === 过渡动画 ===
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 0.3s ease;
+}
+
+.slide-enter-from {
+  transform: translateX(100%);
+}
+
+.slide-leave-to {
+  transform: translateX(-100%);
+}
+
+// === Element Plus 主题定制 ===
+.el-card {
+  border: 1px solid var(--border-color-lighter);
+  box-shadow: var(--box-shadow-light);
+}
+
+.el-table {
+  .el-table__row {
+    &:hover > td {
+      background-color: var(--bg-color-light) !important;
+    }
+  }
+}
+
+.el-button {
+  &.el-button--success {
+    &.profit {
+      background-color: var(--profit-color);
+      border-color: var(--profit-color);
+    }
+  }
+  
+  &.el-button--danger {
+    &.loss {
+      background-color: var(--loss-color);
+      border-color: var(--loss-color);
+    }
+  }
+}

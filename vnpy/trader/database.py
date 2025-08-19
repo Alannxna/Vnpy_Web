@@ -80,6 +80,14 @@ class BaseDatabase(ABC):
         """
         Load bar data from database.
         """
+        print("====== [DATABASE DEBUG] ======")
+        print(f"ATTEMPTING TO LOAD BAR DATA")
+        print(f"  - Symbol: {symbol}")
+        print(f"  - Exchange: {exchange.value}")
+        print(f"  - Interval: {interval.value}")
+        print(f"  - Start: {start}")
+        print(f"  - End: {end}")
+        print("==============================")
         pass
 
     @abstractmethod
@@ -151,9 +159,10 @@ def get_database() -> BaseDatabase:
     try:
         module: ModuleType = import_module(module_name)
     except ModuleNotFoundError:
-        print(_("找不到数据库驱动{}，使用默认的SQLite数据库").format(module_name))
-        module = import_module("vnpy_sqlite")
+        error_msg = _("找不到数据库驱动{}，请安装对应的数据库驱动模块").format(module_name)
+        print(error_msg)
+        raise ImportError(error_msg + f"\n请运行: pip install {module_name}")
 
     # Create database object from module
     database = module.Database()
-    return database     # type: ignore
+    return database

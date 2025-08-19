@@ -6,8 +6,8 @@ from vnpy.trader.ui import MainWindow, create_qapp
 from vnpy.trader.event import EVENT_LOG
 from vnpy.trader.object import LogData
 from vnpy_ctp import CtpGateway
-from vnpy_rpcservice import RpcServiceApp, RpcEngine
-from vnpy_rpcservice.rpc_service.engine import EVENT_RPC_LOG
+from vnpy_rpcservice import RpcServiceApp
+from vnpy_rpcservice.rpc_service.engine import RpcEngine, EVENT_RPC_LOG
 
 
 def main_ui() -> None:
@@ -45,8 +45,8 @@ def main_terminal() -> None:
     rpc_engine: RpcEngine = main_engine.add_app(RpcServiceApp)
 
     setting: dict[str, str] = {
-        "用户名": "",
-        "密码": "",
+        "用户名": "132433391537",
+        "密码": "Aeiou3578!",
         "经纪商代码": "9999",
         "交易服务器": "180.168.146.187:10101",
         "行情服务器": "180.168.146.187:10111",

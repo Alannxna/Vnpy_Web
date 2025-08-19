@@ -24,17 +24,17 @@ SETTINGS: dict = {
     "email.sender": "",
     "email.receiver": "",
 
-    "datafeed.name": "",
-    "datafeed.username": "",
-    "datafeed.password": "",
+    "datafeed.name": "tushare",
+    "datafeed.username": "token",
+    "datafeed.password": "0f7f30453f483768fd15ecbac6d5a3198a688b36582e76b3f7ec81c5",
 
-    "database.timezone": get_localzone_name(),
-    "database.name": "sqlite",
-    "database.database": "database.db",
-    "database.host": "",
-    "database.port": 0,
-    "database.user": "",
-    "database.password": ""
+    "database.timezone": "Asia/Shanghai",
+    "database.name": "mysql",
+    "database.database": "vnpy",
+    "database.host": "localhost",
+    "database.port": 3306,
+    "database.user": "root",
+    "database.password": "root"
 }
 
 
